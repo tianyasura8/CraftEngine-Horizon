@@ -1,0 +1,522 @@
+=== STEP 1: cargo test --lib ===
+   Compiling mod-craftengine v0.1.0 (/home/user/Doubao/chats/38456728797410562/craftengine-horizon)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.90s
+     Running unittests src/lib.rs (target/debug/deps/craftengine-772f38d77c76f3d0)
+
+running 54 tests
+test config::tests::defaults_match_upstream_modconfig ... ok
+test config::tests::empty_null_and_document_markers_give_defaults ... ok
+test config::tests::comments_quotes_and_crlf_are_handled ... ok
+test config::tests::hash_inside_quoted_value_is_not_a_comment ... ok
+test config::tests::malformed_values_keep_previous_value_and_warn ... ok
+test config::tests::load_missing_file_writes_defaults_to_disk ... ok
+test config::tests::missing_keys_keep_base_values ... ok
+test config::tests::roundtrip_yaml_preserves_all_five_fields ... ok
+test config::tests::server_side_blocks_clamps_to_safe_bounds ... ok
+test config::tests::setting_keys_use_only_underscore_safe_identifiers ... ok
+test config::tests::save_then_load_from_disk_roundtrips ... ok
+test i18n::tests::both_locales_have_exactly_18_keys_and_reload_message ... ok
+test item_wire::tests::component_name_table_has_pinned_entries ... ok
+test item_wire::tests::custom_name_lore_glint_dyed_and_tooltip_display_decode ... ok
+test item_wire::tests::enchantment_and_stew_payloads_consumed_exactly ... ok
+test item_wire::tests::empty_stack_short_circuits_and_two_items_decode ... ok
+test item_wire::tests::removal_marker_uses_empty_compound_value ... ok
+test item_wire::tests::rarity_and_negative_unknown_component_are_handled ... ok
+test item_wire::tests::unsupported_component_aborts_cleanly_without_misalignment ... ok
+test models::tests::bare_model_namespace_defaults_to_minecraft_and_weighted_picks_first ... ok
+test item_wire::tests::truncated_inputs_never_panic_and_return_errors ... ok
+test models::tests::custom_index_parsing_rejects_non_numeric_or_wrong_prefix ... ok
+test models::tests::facts_candidates_include_exe_resources_and_instance_paths ... ok
+test models::tests::facts_state_table_parses_both_string_and_object_states ... ok
+test models::tests::fallback_stone_matches_upstream_empty_default ... ok
+test models::tests::multipart_model_resolution_respects_conditions ... ok
+test models::tests::typed_mod_definition_blockstate_is_not_treated_as_vanilla ... ok
+test models::tests::upstream_server_variant_json_parses_with_rotation_and_uvlock ... ok
+test models::tests::zero_padded_block_names_sort_in_numeric_order ... ok
+test nbt::tests::end_root_decodes_to_end_tag ... ok
+test nbt::tests::all_tag_types_roundtrip_through_network_nbt ... ok
+test nbt::tests::every_truncated_prefix_errors_without_panic ... ok
+test nbt::tests::mutf8_nul_sequence_decodes_to_nul_char ... ok
+test nbt::tests::negative_lengths_and_bogus_tags_rejected ... ok
+test nbt::tests::nesting_depth_limit_rejects_extremely_deep_nbt ... ok
+test proto::tests::assembler_follows_upstream_lifecycle_and_bounds ... ok
+test proto::tests::batch_start_size_bounds_checked ... ok
+test proto::tests::handshake_and_enable_payload_layout ... ok
+test proto::tests::negative_chunk_length_rejected ... ok
+test proto::tests::tab_header_actions_and_clear_truncation ... ok
+test proto::tests::varint_roundtrip_including_negative ... ok
+test proto::tests::varint_truncated_and_overlong_are_errors ... ok
+test proto::tests::visual_chunk_decodes_little_endian_bitset_sparse_values ... ok
+test proto::tests::visual_chunk_rejects_truncation_and_trailing_bytes ... ok
+test session::tests::cancel_response_sets_runtime_flag_and_server_installed_without_touching_disk_cfg ... ok
+test session::tests::creative_tab_add_set_clear_semantics ... ok
+test session::tests::login_payloads_match_initchannel_four_branches ... ok
+test session::tests::command_parser_supports_reload_settings_and_cec_alias ... ok
+test session::tests::visual_batch_end_to_end_maps_server_index_to_visual_id ... ok
+test tests::creative_tab_filter_matches_craftengine_tab_only ... ok
+test tests::preferred_model_uses_vanilla_visual_mapping_before_server_json_and_stone ... ok
+test tests::reload_overlay_cancellation_follows_config_flag ... ok
+test tests::vanilla_custom_payload_body_frames_channel_length_and_bytes ... ok
+test tests::vanilla_model_for_late_mapping_uses_cached_blockstate_json_and_facts ... ok
+
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+=== STEP 2: cargo clippy --all-targets -- -D warnings ===
+    Checking mod-craftengine v0.1.0 (/home/user/Doubao/chats/38456728797410562/craftengine-horizon)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.51s
+=== STEP 3: cargo horizon-mod check --uses ===
+warning: horizon-mod.toml: mod declares registry content with side = "client"; set side = "both" so servers accept clients with this mod
+    Checking mod-craftengine v0.1.0 (/home/user/Doubao/chats/38456728797410562/craftengine-horizon)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.61s
+    Checking mod-craftengine v0.1.0 (/home/user/Doubao/chats/38456728797410562/craftengine-horizon)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.05s
+CraftEngine Client uses 421 items of the API (2 Part kinds, 2 associated items, 1 capability, 106 fields or variants, 1 function, 23 hooks, 32 hook arguments, 2 macros, 123 methods, 30 traits, 99 types). Made for c666da0.
+`wire::Reader`: built field by field (src/proto.rs:74). A new field in a later game build will break this line.
+assoc:item::item_stack::Component::Value  src/i18n.rs:8
+assoc:wire::Wire::MIN  src/proto.rs:313
+capability:registries  horizon-mod.toml
+fn:java_math::round  src/lib.rs:853
+handle:Block::new  src/config.rs:75
+handle:Block::with_item  src/lib.rs:554
+handle:BlockKey::id  src/config.rs:239
+handle:BlockPos::new  src/config.rs:75
+handle:BlockState::block  src/lib.rs:243
+handle:BlockStates::friction  src/lib.rs:48
+handle:BlockStates::jump_factor  src/lib.rs:51
+handle:BlockStates::matches  src/item_wire.rs:65
+handle:BlockStates::sound  src/lib.rs:49
+handle:BlockStates::speed_factor  src/lib.rs:50
+handle:ClientPacket::new  src/config.rs:75
+handle:ClientPayload::new  src/config.rs:75
+handle:ClientReloadContext::list  src/item_wire.rs:89
+handle:ClientReloadContext::read  src/lib.rs:98
+handle:Command::new  src/config.rs:75
+handle:DisplayRef::item  src/nbt.rs:158
+handle:DisplayRef::kind  src/config.rs:212
+handle:DisplayRef::text  src/config.rs:72
+handle:EntityRef::id  src/config.rs:239
+handle:EntityRef::kind  src/config.rs:212
+handle:EntityRef::name  src/item_wire.rs:52
+handle:EntityRef::nbt  src/item_wire.rs:17
+handle:EntityRef::parts  src/models.rs:176
+handle:EntityRef::position  src/lib.rs:640
+handle:EntityRef::push  src/config.rs:85
+handle:EntityTypeKey::id  src/config.rs:239
+handle:FileToIdConverter::json  src/lib.rs:651
+handle:FileToIdConverter::new  src/config.rs:75
+handle:Identifier::namespace  src/lib.rs:361
+handle:Identifier::parse  src/config.rs:107
+handle:Identifier::path  src/config.rs:10
+handle:Item::new  src/config.rs:75
+handle:ItemKey::id  src/config.rs:239
+handle:NoteInstrument::name  src/item_wire.rs:52
+handle:PackRegistration::new  src/config.rs:75
+handle:Registrar::block_part  src/lib.rs:620
+handle:RegistrationContext::instance_dir  src/config.rs:188
+handle:RegistrationContext::progress  src/lib.rs:885
+handle:ReloadApply::new  src/config.rs:75
+handle:ReloadResourceError::new  src/config.rs:75
+handle:ServerboundPlayPacket::new  src/config.rs:75
+handle:SettingSpec::range  src/lib.rs:586
+handle:SettingSpec::read  src/lib.rs:98
+handle:SettingSpec::store  src/lib.rs:558
+handle:SettingSpec::toggle  src/lib.rs:570
+handle:SettingSpec::tooltip  src/lib.rs:575
+handle:StartupProgress::set  src/lib.rs:104
+handle:StateConstraint::new  src/config.rs:75
+handle:SuspiciousStewEffect::new  src/config.rs:75
+handle:Tag::compound  src/item_wire.rs:339
+handle:Tag::get  src/i18n.rs:14
+handle:Tag::id  src/config.rs:239
+handle:item::item_stack::ItemStack::components  src/item_wire.rs:16
+handle:item::item_stack::ItemStack::count  src/item_wire.rs:27
+handle:item::item_stack::ItemStack::get  src/i18n.rs:14
+handle:item::item_stack::ItemStack::item  src/nbt.rs:158
+handle:item::item_stack::ItemStack::new  src/config.rs:75
+handle:item::item_stack::ItemStack::set  src/lib.rs:104
+handle:item::item_stack::ItemStack::set_components  src/lib.rs:316
+handle:item::item_stack::ItemStack::split  src/models.rs:92
+handle:text::Text::literal  src/lib.rs:635
+handle:text::Text::new  src/config.rs:75
+handle:text::Text::translate  src/lib.rs:909
+handle:wire::Reader::new  src/config.rs:75
+handle:wire::Reader::rest  src/proto.rs:437
+handle:wire::Reader::take  src/models.rs:289
+hook:add_client_reload_listeners  src/lib.rs:646
+hook:add_client_reload_listeners.listeners  src/lib.rs:654
+hook:add_pack_finders  src/lib.rs:625
+hook:add_pack_finders.packs  src/lib.rs:626
+hook:block_jump_factor  src/lib.rs:448
+hook:block_jump_factor.factor  src/lib.rs:444
+hook:block_jump_factor.state  src/lib.rs:429
+hook:block_speed_factor  src/lib.rs:441
+hook:block_speed_factor.factor  src/lib.rs:444
+hook:block_speed_factor.state  src/lib.rs:429
+hook:blocks  src/lib.rs:546
+hook:blocks.blocks  src/lib.rs:546
+hook:build_creative_mode_tab_contents  src/lib.rs:822
+hook:build_creative_mode_tab_contents.items  src/lib.rs:830
+hook:build_creative_mode_tab_contents.tab  src/lib.rs:350
+hook:client_disconnecting  src/lib.rs:802
+hook:client_level_load  src/lib.rs:723
+hook:client_level_unload  src/lib.rs:813
+hook:client_packet  src/lib.rs:747
+hook:client_packet.packet  src/lib.rs:748
+hook:client_player_logging_in  src/lib.rs:710
+hook:client_player_logging_out  src/lib.rs:817
+hook:client_tick_pre  src/lib.rs:733
+hook:command  src/lib.rs:902
+hook:command.command  src/lib.rs:902
+hook:friction  src/lib.rs:48
+hook:friction.friction  src/lib.rs:48
+hook:friction.kind  src/config.rs:212
+hook:friction.pos  src/proto.rs:69
+hook:friction.state  src/lib.rs:429
+hook:instantiate_block_state_definition  src/lib.rs:668
+hook:instantiate_block_state_definition.block  src/lib.rs:243
+hook:instantiate_block_state_definition.config  src/lib.rs:7
+hook:instantiate_block_state_definition.definition_type  src/lib.rs:673
+hook:instantiate_block_state_definition.models  src/lib.rs:10
+hook:instantiate_block_state_definition.states  src/lib.rs:676
+hook:items  src/lib.rs:830
+hook:items.items  src/lib.rs:830
+hook:register_block_state_models  src/lib.rs:660
+hook:register_block_state_models.definitions  src/lib.rs:665
+hook:register_client_commands  src/lib.rs:893
+hook:register_client_commands.commands  src/lib.rs:894
+hook:reload_overlay  src/lib.rs:884
+hook:reload_overlay.line  src/config.rs:80
+hook:reload_overlay.progress  src/lib.rs:885
+hook:setting_changed  src/lib.rs:834
+hook:setting_changed.key  src/config.rs:88
+hook:setting_changed.mod_id  src/lib.rs:835
+hook:sound_type  src/lib.rs:434
+hook:sound_type.pos  src/proto.rs:69
+hook:sound_type.sound  src/lib.rs:49
+hook:sound_type.state  src/lib.rs:429
+hook:tooltip  src/lib.rs:575
+hook:tooltip.lines  src/config.rs:79
+hook:tooltip.stack  src/lib.rs:315
+macro:horizon_mod  src/lib.rs:544
+macro:horizon_part  src/lib.rs:425
+method:BlockPart::block_jump_factor  src/lib.rs:448
+method:BlockPart::block_speed_factor  src/lib.rs:441
+method:BlockPart::friction  src/lib.rs:48
+method:BlockPart::sound_type  src/lib.rs:434
+method:BlocksRegistrar::block_key  src/lib.rs:618
+method:ClientReloadListener::prepare  src/lib.rs:412
+method:ClientReloadListeners::add_listener  src/lib.rs:654
+method:DrawContext::item  src/nbt.rs:158
+method:DrawContext::size  src/lib.rs:753
+method:DrawContext::text  src/config.rs:72
+method:DrawContext::translate  src/lib.rs:909
+method:Hooks::add_client_reload_listeners  src/lib.rs:646
+method:Hooks::add_pack_finders  src/lib.rs:625
+method:Hooks::blocks  src/lib.rs:546
+method:Hooks::build_creative_mode_tab_contents  src/lib.rs:822
+method:Hooks::client_disconnecting  src/lib.rs:802
+method:Hooks::client_level_load  src/lib.rs:723
+method:Hooks::client_level_unload  src/lib.rs:813
+method:Hooks::client_packet  src/lib.rs:747
+method:Hooks::client_player_logging_in  src/lib.rs:710
+method:Hooks::client_player_logging_out  src/lib.rs:817
+method:Hooks::client_tick_pre  src/lib.rs:733
+method:Hooks::command  src/lib.rs:902
+method:Hooks::instantiate_block_state_definition  src/lib.rs:668
+method:Hooks::items  src/lib.rs:830
+method:Hooks::register  src/lib.rs:561
+method:Hooks::register_block_state_models  src/lib.rs:660
+method:Hooks::register_client_commands  src/lib.rs:893
+method:Hooks::reload_overlay  src/lib.rs:884
+method:Hooks::setting_changed  src/lib.rs:834
+method:HostBlockStates::block_states  src/lib.rs:229
+method:ItemsRegistrar::item_key  src/lib.rs:283
+method:PackFinders::add_pack_finders  src/lib.rs:625
+method:PackFinders::pack_type  src/lib.rs:626
+method:ReloadApply::apply  src/models.rs:183
+method:SettingsRegistrar::register_setting  src/lib.rs:569
+method:item::item_stack::Component::id  src/config.rs:239
+method:prelude::BlockStatesHost::block_state_id  src/lib.rs:240
+method:prelude::ConfigClientHost::set_translations  src/lib.rs:932
+method:prelude::ConfigClientHost::setting_bool  src/lib.rs:842
+method:prelude::ConfigClientHost::setting_f64  src/lib.rs:852
+method:prelude::ConfigClientHost::translate  src/lib.rs:909
+method:prelude::ConfigHost::instance_dir  src/config.rs:188
+method:prelude::ConfigHost::set_setting  src/lib.rs:158
+method:prelude::ConfigServerHost::translate  src/lib.rs:909
+method:prelude::DiagnosticsHost::block_state_registry_size  src/lib.rs:195
+method:prelude::DisplaysServerHost::display  src/config.rs:217
+method:prelude::ItemsHost::item_ids  src/lib.rs:281
+method:prelude::ItemsHost::item_key  src/lib.rs:283
+method:prelude::KeysHost::block_key  src/lib.rs:618
+method:prelude::KeysHost::block_keys  src/lib.rs:231
+method:prelude::KeysHost::registry_protocol_id  src/lib.rs:282
+method:prelude::NetworkClientHost::chat_line  src/lib.rs:911
+method:prelude::NetworkClientHost::send_packet  src/lib.rs:541
+method:prelude::ScreensClientHost::open_mod_settings  src/lib.rs:921
+method:prelude::ServicesServerHost::commands  src/lib.rs:894
+method:wire::Wire::take  src/models.rs:289
+part:block  src/lib.rs:243
+part:item  src/nbt.rs:158
+trait:BlockPart  src/lib.rs:26
+trait:BlocksRegistrar  through block_key
+trait:ClientHost  src/lib.rs:26
+trait:ClientReloadListener  src/lib.rs:27
+trait:ClientReloadListeners  through add_client_reload_listeners
+trait:Commands  through commands
+trait:DrawContext  through reload_overlay
+trait:Hooks  src/lib.rs:27
+trait:Host  through id
+trait:HostBlockStates  src/lib.rs:29
+trait:ItemsRegistrar  through item_key
+trait:LoopContext  src/lib.rs:28
+trait:PackFinders  through add_pack_finders
+trait:Registrar  src/lib.rs:561
+trait:ReloadApply  src/lib.rs:29
+trait:ServerHost  through nbt
+trait:SettingsRegistrar  through register_setting
+trait:item::item_stack::Component  through Value
+trait:prelude::BlockStatesHost  through block_state_id
+trait:prelude::ConfigClientHost  through set_translations
+trait:prelude::ConfigHost  through instance_dir
+trait:prelude::ConfigServerHost  through translate
+trait:prelude::DiagnosticsHost  through block_state_registry_size
+trait:prelude::DisplaysServerHost  through display
+trait:prelude::ItemsHost  through item_ids
+trait:prelude::KeysHost  through block_key
+trait:prelude::NetworkClientHost  through chat_line
+trait:prelude::ScreensClientHost  through open_mod_settings
+trait:prelude::ServicesServerHost  through commands
+trait:wire::Wire  through MIN
+type:AddClientReloadListenersEvent  src/lib.rs:649
+type:AddClientReloadListenersEvent.listeners  src/lib.rs:654
+type:AddPackFindersEvent  src/lib.rs:625
+type:AddPackFindersEvent.packs  src/lib.rs:626
+type:ArmPose  through new
+type:ArmPose.Block  src/lib.rs:554
+type:Block  src/lib.rs:554
+type:Block.components  src/item_wire.rs:16
+type:Block.id  src/config.rs:239
+type:Block.item  src/nbt.rs:158
+type:Block.properties  src/lib.rs:555
+type:BlockJumpFactorEvent  src/lib.rs:448
+type:BlockJumpFactorEvent.factor  src/lib.rs:444
+type:BlockJumpFactorEvent.state  src/lib.rs:429
+type:BlockKey  src/lib.rs:26
+type:BlockPos  through new
+type:BlockPos.x  src/i18n.rs:14
+type:BlockPos.y  src/models.rs:75
+type:BlockProperties  through Block
+type:BlockProperties.friction  src/lib.rs:48
+type:BlockProperties.occludes  src/lib.rs:555
+type:BlockShapes  through Block
+type:BlockShapes.default  src/config.rs:39
+type:BlockShapes.properties  src/lib.rs:555
+type:BlockShapes.values  src/lib.rs:144
+type:BlockSoundCause  through sound_type
+type:BlockSoundType  src/lib.rs:26
+type:BlockSpeedFactorEvent  src/lib.rs:441
+type:BlockSpeedFactorEvent.factor  src/lib.rs:444
+type:BlockSpeedFactorEvent.state  src/lib.rs:429
+type:BlockState  through block
+type:BlockStateModelPick  src/lib.rs:26
+type:BlockStateModelPick.Model  src/lib.rs:702
+type:BlockStateModelPick.Refuse  src/lib.rs:677
+type:BlockStateProperty  through Block
+type:BlockStates  through friction
+type:BlocksEvent  src/lib.rs:546
+type:BlocksEvent.blocks  src/lib.rs:546
+type:BuildCreativeModeTabContentsEvent  src/lib.rs:825
+type:BuildCreativeModeTabContentsEvent.items  src/lib.rs:830
+type:BuildCreativeModeTabContentsEvent.tab  src/lib.rs:350
+type:ClientDisconnectingEvent  src/lib.rs:802
+type:ClientLevelLoadEvent  src/lib.rs:723
+type:ClientLevelUnloadEvent  src/lib.rs:813
+type:ClientPacket  through new
+type:ClientPacket.custom_payload  src/lib.rs:748
+type:ClientPacket.id  src/config.rs:239
+type:ClientPacketEvent  src/lib.rs:747
+type:ClientPacketEvent.packet  src/lib.rs:748
+type:ClientPayload  through new
+type:ClientPayload.channel  src/lib.rs:207
+type:ClientPayload.data  src/item_wire.rs:194
+type:ClientPlayerLoggingInEvent  src/lib.rs:710
+type:ClientPlayerLoggingOutEvent  src/lib.rs:817
+type:ClientReloadContext  src/lib.rs:26
+type:ClientTickPreEvent  src/lib.rs:733
+type:Command  src/lib.rs:895
+type:CommandEvent  src/lib.rs:902
+type:CommandEvent.command  src/lib.rs:902
+type:Compound  src/item_wire.rs:19
+type:CustomArmPose  through new
+type:DisplayKind  through kind
+type:DisplayKind.Block  src/lib.rs:554
+type:DisplayKind.Text  src/lib.rs:29
+type:DisplayRef  through item
+type:EntityRef  through id
+type:EntityTypeKey  through kind
+type:FileToIdConverter  src/lib.rs:27
+type:FileToIdConverterError  through json
+type:FrictionEvent  src/lib.rs:427
+type:FrictionEvent.friction  src/lib.rs:48
+type:FrictionEvent.kind  src/config.rs:212
+type:FrictionEvent.pos  src/proto.rs:69
+type:FrictionEvent.state  src/lib.rs:429
+type:HostSide  src/lib.rs:27
+type:Identifier  src/lib.rs:27
+type:InstantiateBlockStateDefinitionEvent  src/lib.rs:671
+type:InstantiateBlockStateDefinitionEvent.block  src/lib.rs:243
+type:InstantiateBlockStateDefinitionEvent.config  src/lib.rs:7
+type:InstantiateBlockStateDefinitionEvent.definition_type  src/lib.rs:673
+type:InstantiateBlockStateDefinitionEvent.models  src/lib.rs:10
+type:InstantiateBlockStateDefinitionEvent.states  src/lib.rs:676
+type:Item  through new
+type:Item.block  src/lib.rs:243
+type:Item.components  src/item_wire.rs:16
+type:Item.id  src/config.rs:239
+type:Item.rarity  src/item_wire.rs:97
+type:ItemKey  src/lib.rs:27
+type:ItemsEvent  through items
+type:ItemsEvent.items  src/lib.rs:830
+type:NoteInstrument  through name
+type:PackFinderError  through add_pack_finders
+type:PackFinderError.Text  src/lib.rs:29
+type:PackPosition  src/lib.rs:28
+type:PackPosition.Bottom  src/lib.rs:640
+type:PackRegistration  src/lib.rs:28
+type:PackRegistration.always_active  src/lib.rs:638
+type:PackRegistration.hidden  src/item_wire.rs:148
+type:PackRegistration.pack_type  src/lib.rs:626
+type:PackRegistration.position  src/lib.rs:640
+type:PackRegistration.source  src/lib.rs:637
+type:PackSource  src/lib.rs:28
+type:PackSource.BuiltIn  src/lib.rs:637
+type:PackType  src/lib.rs:28
+type:PackType.ClientResources  src/lib.rs:626
+type:PayloadId  through 0
+type:PayloadId.0  src/models.rs:409
+type:PushReaction  through Block
+type:RandomTicks  through Block
+type:Rarity  through new
+type:RegisterBlockStateModelsEvent  src/lib.rs:663
+type:RegisterBlockStateModelsEvent.definitions  src/lib.rs:665
+type:RegisterClientCommandsEvent  src/lib.rs:893
+type:RegisterClientCommandsEvent.commands  src/lib.rs:894
+type:RegistrationContext  src/lib.rs:29
+type:RegistrationReadError  through instance_dir
+type:ReloadOrderError  through add_listener
+type:ReloadOverlayEvent  src/lib.rs:884
+type:ReloadOverlayEvent.line  src/config.rs:80
+type:ReloadOverlayEvent.progress  src/lib.rs:885
+type:ReloadOverlayStage  through reload_overlay
+type:ReloadResourceError  src/lib.rs:29
+type:RenderShape  through Block
+type:SendPacketError  src/lib.rs:537
+type:SendPacketError.NotInPlay  src/lib.rs:539
+type:ServerboundPlayPacket  src/lib.rs:29
+type:ServerboundPlayPacket.body  src/lib.rs:291
+type:ServerboundPlayPacket.id  src/config.rs:239
+type:SettingChangedEvent  src/lib.rs:834
+type:SettingChangedEvent.key  src/config.rs:88
+type:SettingChangedEvent.mod_id  src/lib.rs:835
+type:SettingError  through register_setting
+type:SettingKind  through SettingSpec
+type:SettingSpec  src/lib.rs:570
+type:SettingSpec.key  src/config.rs:88
+type:SettingSpec.kind  src/config.rs:212
+type:SettingSpec.tooltip  src/lib.rs:575
+type:SettingValue  through read
+type:ShapeEntityKind  through Block
+type:SoundTypeEvent  src/lib.rs:434
+type:SoundTypeEvent.pos  src/proto.rs:69
+type:SoundTypeEvent.sound  src/lib.rs:49
+type:SoundTypeEvent.state  src/lib.rs:429
+type:StartupProgress  through progress
+type:StartupProgressError  through progress
+type:StateConstraint  through matches
+type:StateConstraint.name  src/item_wire.rs:52
+type:StateConstraint.value  src/config.rs:51
+type:StateLight  through Block
+type:StateLight.default  src/config.rs:39
+type:StateLight.properties  src/lib.rs:555
+type:StateLight.values  src/lib.rs:144
+type:StateMatchError  through matches
+type:SuspiciousStewEffect  through new
+type:SuspiciousStewEffect.id  src/config.rs:239
+type:Tag  src/item_wire.rs:19
+type:Tag.Byte  src/item_wire.rs:60
+type:Tag.ByteArray  src/nbt.rs:72
+type:Tag.Compound  src/item_wire.rs:19
+type:Tag.Double  src/nbt.rs:66
+type:Tag.End  src/item_wire.rs:65
+type:Tag.Float  src/item_wire.rs:121
+type:Tag.Int  src/item_wire.rs:53
+type:Tag.IntArray  src/nbt.rs:116
+type:Tag.List  src/item_wire.rs:93
+type:Tag.Long  src/nbt.rs:64
+type:Tag.LongArray  src/nbt.rs:127
+type:Tag.Short  src/nbt.rs:61
+type:Tag.String  src/config.rs:55
+type:TooltipEvent  through tooltip
+type:TooltipEvent.lines  src/config.rs:79
+type:TooltipEvent.stack  src/lib.rs:315
+type:instance_directory::InstanceDirectory  src/lib.rs:512
+type:instance_directory::InstanceDirectory.Unix  src/lib.rs:515
+type:instance_directory::InstanceDirectory.Windows  src/lib.rs:520
+type:item::item_stack::Components  through components
+type:item::item_stack::ItemStack  src/lib.rs:28
+type:item::item_stack::StackError  through set
+type:item::item_stack::StackSplit  through split
+type:runtime::Flow  src/lib.rs:27
+type:runtime::Flow.Cancel  src/lib.rs:887
+type:runtime::Flow.Continue  src/lib.rs:889
+type:text::Text  src/lib.rs:29
+type:text::TextClick  through Text
+type:text::TextContent  through new
+type:text::TextContent.Nbt  src/nbt.rs:55
+type:text::TextContent.Object  src/i18n.rs:8
+type:text::TextFormError  through text
+type:text::TextHover  through Text
+type:text::TextHover.Text  src/lib.rs:29
+type:text::TextNbtSource  through new
+type:text::TextNbtSource.Block  src/lib.rs:554
+type:text::TextObject  through new
+type:text::TextProfile  through new
+type:text::TextProfile.id  src/config.rs:239
+type:text::TextProfile.name  src/item_wire.rs:52
+type:text::TextProfile.properties  src/lib.rs:555
+type:text::TextProfileProperty  through new
+type:text::TextProfileProperty.name  src/item_wire.rs:52
+type:text::TextProfileProperty.value  src/config.rs:51
+type:text::TextStyle  through Text
+type:wire::Reader  src/item_wire.rs:18  built field by field
+type:wire::WireError  through take
+type:wire::WireError.Eof  src/proto.rs:23
+type:wire::WireError.Tag  src/item_wire.rs:19
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+=== STEP 4: cargo horizon-mod build ===
+SDK c666da0 (build c666da0ce8ba97d5542e9d321d40f9df10455e29) in ./.horizon/sdk
+warning: horizon-mod.toml: mod declares registry content with side = "client"; set side = "both" so servers accept clients with this mod
+Built ./target/horizon-mod/craftengine.hmod
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+Built native library /home/user/Doubao/chats/38456728797410562/craftengine-horizon/target/horizon-mod/native/c666da0ce8ba/libcraftengine.so
+Build log: ./target/horizon-mod/native/c666da0ce8ba/build.log
+=== STEP 5: cargo horizon-mod check target/horizon-mod/craftengine.hmod ===
+craftengine 0.1.0 (native-mod, format native-1/c666da0ce8ba97d5542e9d321d40f9df10455e29/4b21053b491513f3991272cca1898e39889de06c, for 26.3)
+  5893959 bytes, SHA-256 be6dca5ee4bb295dbf34f78a7511ff24013ca556adcea8499a81f2d0d2b36142, unsigned
+  native source: unsandboxed; not executed by the registry check. Compile and test against the exact pinned Horizon and Mixins revisions before review.
+Nightly compatibility: portable. Carries forward automatically across Nightlies while the API items it uses stay unchanged. No daily rebuild needed.
+=== STEP 6: check_port.py (default and --release) ===
+$ python3 check_port.py 
+behaviours: 4 coded, 8 adapted, 2 blocked, 1 dropped
+never played in Horizon: B1, B2, B3, B4, B5, B6, B7, B8, B9, B11, B12, B14
+OK
+exit=0
+$ python3 check_port.py --release
+behaviours: 4 coded, 8 adapted, 2 blocked, 1 dropped
+never played in Horizon: B1, B2, B3, B4, B5, B6, B7, B8, B9, B11, B12, B14
+OK
+exit=0
+CHECK_PORT_BOTH_OK
+PIPELINE_OK
+PIPELINE_EXIT=0
